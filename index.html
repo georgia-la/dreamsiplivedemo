@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DreamSip — A luminous elixir for the sleeping mind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #f7d9e3;
+    --pale-blue: #cfe0f5;
+    --soft-gold: #f3e3c3;
+    --sage: #d6e6d2;
+    --ink: #221f2a;
+    --muted: #6e6878;
+    --glass: rgba(255, 255, 255, 0.5);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background: linear-gradient(160deg, #fdf6f9 0%, #f2f0fb 36%, #edf6f3 68%, #fbf6ec 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Drifting clouds ---------- */
+  .clouds { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+
+  .cloud {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: 0.55;
+    will-change: transform;
+  }
+  .cloud.c1 {
+    width: 480px; height: 480px; top: 6%; left: -10%;
+    background: radial-gradient(circle, var(--blush), transparent 70%);
+    animation: drift1 36s ease-in-out infinite alternate;
+  }
+  .cloud.c2 {
+    width: 540px; height: 540px; bottom: 0%; left: 14%;
+    background: radial-gradient(circle, var(--sage), transparent 70%);
+    animation: drift2 44s ease-in-out infinite alternate;
+  }
+  .cloud.c3 {
+    width: 420px; height: 420px; top: 46%; right: 4%;
+    background: radial-gradient(circle, var(--pale-blue), transparent 70%);
+    animation: drift3 40s ease-in-out infinite alternate;
+  }
+  .cloud.c4 {
+    width: 360px; height: 360px; bottom: 22%; right: 26%;
+    background: radial-gradient(circle, var(--soft-gold), transparent 70%);
+    animation: drift1 48s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes drift1 { from { transform: translate(0,0); } to { transform: translate(90px, 50px); } }
+  @keyframes drift2 { from { transform: translate(0,0); } to { transform: translate(-80px, -45px); } }
+  @keyframes drift3 { from { transform: translate(0,0); } to { transform: translate(-55px, 65px); } }
+
+  /* ---------- The dreaming sphere ---------- */
+  .orb {
+    position: fixed;
+    top: -130px; right: -110px;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%,
+      #ffffff 0%,
+      var(--blush) 24%,
+      var(--soft-gold) 50%,
+      var(--pale-blue) 76%,
+      var(--sage) 100%);
+    filter: blur(4px);
+    box-shadow: 0 0 140px 50px rgba(247, 217, 227, 0.5);
+    animation: pulse 9s ease-in-out infinite;
+    z-index: 0;
+    pointer-events: none;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.92; }
+    50% { transform: scale(1.06); opacity: 1; }
+  }
+
+  /* ---------- Layout ---------- */
+  .wrap { position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 34px 0;
+  }
+  .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px; font-weight: 600; letter-spacing: 1px;
+  }
+  .brand span { font-style: italic; font-weight: 500; }
+  .nav-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 16px; color: var(--muted);
+  }
+
+  /* ---------- Hero ---------- */
+  header { padding: 64px 0 88px; max-width: 740px; }
+
+  .eyebrow {
+    font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 30px; font-weight: 500;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(58px, 9vw, 112px);
+    line-height: 0.96; font-weight: 500; letter-spacing: -1px;
+    margin-bottom: 32px;
+  }
+  h1 em { font-style: italic; font-weight: 600; }
+
+  .subhead {
+    font-size: clamp(18px, 2.4vw, 24px);
+    color: var(--muted); font-weight: 300; line-height: 1.5;
+    max-width: 540px; margin-bottom: 48px;
+  }
+  .subhead em { font-style: italic; color: var(--ink); }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    display: inline-flex; align-items: center; gap: 13px;
+    background: var(--ink); color: #fff;
+    font-size: 16px; font-weight: 500; letter-spacing: 0.3px;
+    padding: 20px 42px; border-radius: 100px;
+    text-decoration: none;
+    box-shadow: 0 20px 44px -14px rgba(34, 31, 42, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .cta:hover { transform: translateY(-3px); box-shadow: 0 30px 54px -14px rgba(34, 31, 42, 0.62); }
+  .cta .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff, var(--blush) 40%, var(--pale-blue));
+    box-shadow: 0 0 12px 2px rgba(247, 217, 227, 0.9);
+  }
+
+  /* ---------- Features ---------- */
+  .features {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 22px; padding: 24px 0 116px; max-width: 840px;
+  }
+  .feature {
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.65);
+    border-radius: 24px; padding: 32px 34px;
+    transition: transform 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+  }
+  .feature:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.66);
+    box-shadow: 0 22px 50px -20px rgba(110, 104, 120, 0.45);
+  }
+  .feature .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 23px; color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .feature p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; line-height: 1.22; font-weight: 500;
+  }
+  .feature p em { font-style: italic; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    position: relative; z-index: 2;
+    border-top: 1px solid rgba(34, 31, 42, 0.08);
+    padding: 54px 0 64px; text-align: center;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 600; letter-spacing: 1px; margin-bottom: 10px;
+  }
+  .footer-brand span { font-style: italic; font-weight: 500; }
+  .footer-tag {
+    font-style: italic; color: var(--muted);
+    font-family: 'Cormorant Garamond', serif; font-size: 19px;
+  }
+  .footer-mini {
+    margin-top: 26px; font-size: 11px; letter-spacing: 1.5px;
+    color: var(--muted); text-transform: uppercase;
+  }
+
+  @media (max-width: 640px) {
+    .features { grid-template-columns: 1fr; }
+    .nav-tag { display: none; }
+    header { padding: 44px 0 70px; }
+    .orb { width: 340px; height: 340px; top: -100px; right: -120px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="clouds">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+  </div>
+  <div class="orb"></div>
+
+  <div class="wrap">
+    <nav>
+      <div class="brand">Dream<span>Sip</span></div>
+      <div class="nav-tag">A luminous elixir for the sleeping mind</div>
+    </nav>
+
+    <header>
+      <div class="eyebrow">Nocturnal · Immersive · Ephemeral</div>
+      <h1>View Your <em>Dreams.</em></h1>
+      <p class="subhead">Drink DreamSip. <em>Access your dreams</em> on the app.</p>
+      <a href="#" class="cta"><span class="dot"></span>Download DreamSip</a>
+    </header>
+
+    <section class="features">
+      <div class="feature">
+        <div class="num">i.</div>
+        <p>Watch your dreams in <em>luminous 4K</em></p>
+      </div>
+      <div class="feature">
+        <div class="num">ii.</div>
+        <p>Share ephemeral dreams with <em>friends</em></p>
+      </div>
+      <div class="feature">
+        <div class="num">iii.</div>
+        <p>Dream replay <em>guaranteed</em> — or your money back</p>
+      </div>
+      <div class="feature">
+        <div class="num">iv.</div>
+        <p>Join the <em>dream watchers</em></p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-brand">Dream<span>Sip</span></div>
+      <div class="footer-tag">A luminous elixir for the sleeping mind</div>
+      <div class="footer-mini">© DreamSip · Immersive Nocturnal Technology</div>
+    </div>
+  </footer>
+
+</body>
+</html>
